@@ -1,0 +1,9 @@
+# Geometric Shape Recognition System - Python dependencies
+# Install with:  pip install -r requirements.txt
+
+Flask>=3.0,<4.0
+opencv-python>=4.8
+numpy>=1.26
+matplotlib>=3.8
+Pillow>=10.0
+pytest>=8.0

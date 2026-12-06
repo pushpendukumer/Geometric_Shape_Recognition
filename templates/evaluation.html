@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Evaluation - GSR{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-4">
+    <div>
+      <h1 class="h3 fw-bold mb-1">Quantitative Evaluation</h1>
+      <p class="text-muted mb-0">Compare predictions against manually verified ground truth.</p>
+    </div>
+    <button id="runEvalBtn" class="btn btn-accent"><i class="bi bi-play-circle me-2"></i>Run Evaluation</button>
+  </div>
+
+  <div id="evalIntro" class="alert alert-secondary">
+    <i class="bi bi-info-circle me-1"></i>
+    This runs the pipeline over the generated dataset in <code>data/evaluation/images</code> and
+    compares predicted labels with the recorded ground truth in
+    <code>data/evaluation/ground_truth.json</code>. If the dataset is missing, run
+    <code>python scripts/generate_samples.py</code> first.
+  </div>
+
+  <div id="evalError" class="d-none"></div>
+  <div id="evalLoading" class="gsr-loading d-none">
+    <div class="spinner-border text-primary" role="status"></div>
+    <span class="ms-3 fw-semibold">Running evaluation over the dataset…</span>
+  </div>
+
+  <div id="evalResults" class="d-none">
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3"><div class="gsr-metric-card"><div class="gsr-metric-value" id="evalAcc">-</div><div class="gsr-metric-label">Classification accuracy</div></div></div>
+      <div class="col-6 col-md-3"><div class="gsr-metric-card"><div class="gsr-metric-value" id="evalPrec">-</div><div class="gsr-metric-label">Detection precision</div></div></div>
+      <div class="col-6 col-md-3"><div class="gsr-metric-card"><div class="gsr-metric-value" id="evalRec">-</div><div class="gsr-metric-label">Detection recall</div></div></div>
+      <div class="col-6 col-md-3"><div class="gsr-metric-card"><div class="gsr-metric-value" id="evalTime">-</div><div class="gsr-metric-label">Mean time / image</div></div></div>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-lg-6">
+        <div class="card gsr-card h-100"><div class="card-body">
+          <h2 class="h6 fw-semibold mb-3">Per-class metrics</h2>
+          <div class="table-responsive gsr-table-wrap">
+            <table class="table table-sm mb-0" id="evalClassTable">
+              <thead><tr><th>Class</th><th>Precision</th><th>Recall</th><th>F1</th><th>Support</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div></div>
+      </div>
+      <div class="col-lg-6">
+        <div class="card gsr-card h-100"><div class="card-body">
+          <h2 class="h6 fw-semibold mb-3">Preprocessing method comparison</h2>
+          <div class="table-responsive gsr-table-wrap">
+            <table class="table table-sm mb-0" id="evalMethodTable">
+              <thead><tr><th>Method</th><th>Accuracy</th><th>Detection recall</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <img id="plotMethod" class="img-fluid mt-3 d-none rounded" alt="Method comparison plot" />
+        </div></div>
+      </div>
+    </div>
+
+    <div class="card gsr-card mb-4"><div class="card-body">
+      <h2 class="h6 fw-semibold mb-3">Confusion matrix</h2>
+      <div class="table-responsive">
+        <table class="table table-sm table-bordered text-center align-middle gsr-confusion" id="confusionTable"></table>
+      </div>
+      <img id="plotConfusion" class="img-fluid mt-3 d-none rounded" alt="Confusion matrix plot" />
+    </div></div>
+
+    <div class="card gsr-card mb-4"><div class="card-body">
+      <h2 class="h6 fw-semibold mb-3">Per-class scores</h2>
+      <img id="plotPerClass" class="img-fluid d-none rounded" alt="Per-class metrics plot" />
+    </div></div>
+
+    <div class="card gsr-card"><div class="card-body">
+      <h2 class="h6 fw-semibold mb-3">Per-image results</h2>
+      <div class="table-responsive gsr-table-wrap">
+        <table class="table table-sm mb-0" id="evalImageTable">
+          <thead><tr><th>Image</th><th>Ground truth</th><th>Predicted</th><th>Correct / GT</th><th>Time (ms)</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/evaluation.js') }}"></script>
+{% endblock %}

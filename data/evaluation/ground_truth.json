@@ -1,0 +1,534 @@
+[
+  {
+    "image": "000_circle.png",
+    "shapes": [
+      {
+        "label": "Circle",
+        "center": [
+          160,
+          196
+        ],
+        "bbox": [
+          61,
+          97,
+          198,
+          198
+        ],
+        "size": 99
+      }
+    ]
+  },
+  {
+    "image": "001_circle.png",
+    "shapes": [
+      {
+        "label": "Circle",
+        "center": [
+          201,
+          201
+        ],
+        "bbox": [
+          119,
+          119,
+          164,
+          164
+        ],
+        "size": 82
+      }
+    ]
+  },
+  {
+    "image": "002_ellipse.png",
+    "shapes": [
+      {
+        "label": "Ellipse",
+        "center": [
+          174,
+          155
+        ],
+        "bbox": [
+          79,
+          103,
+          190,
+          104
+        ],
+        "size": 95
+      }
+    ]
+  },
+  {
+    "image": "003_ellipse.png",
+    "shapes": [
+      {
+        "label": "Ellipse",
+        "center": [
+          238,
+          195
+        ],
+        "bbox": [
+          137,
+          140,
+          202,
+          110
+        ],
+        "size": 101
+      }
+    ]
+  },
+  {
+    "image": "004_triangle.png",
+    "shapes": [
+      {
+        "label": "Triangle",
+        "center": [
+          211,
+          157
+        ],
+        "bbox": [
+          108,
+          79,
+          174,
+          179
+        ],
+        "size": 105
+      }
+    ]
+  },
+  {
+    "image": "005_triangle.png",
+    "shapes": [
+      {
+        "label": "Triangle",
+        "center": [
+          210,
+          172
+        ],
+        "bbox": [
+          164,
+          96,
+          132,
+          148
+        ],
+        "size": 85
+      }
+    ]
+  },
+  {
+    "image": "006_square.png",
+    "shapes": [
+      {
+        "label": "Square",
+        "center": [
+          243,
+          188
+        ],
+        "bbox": [
+          150,
+          95,
+          186,
+          186
+        ],
+        "size": 92
+      }
+    ]
+  },
+  {
+    "image": "007_square.png",
+    "shapes": [
+      {
+        "label": "Square",
+        "center": [
+          215,
+          176
+        ],
+        "bbox": [
+          135,
+          96,
+          160,
+          160
+        ],
+        "size": 93
+      }
+    ]
+  },
+  {
+    "image": "008_rectangle.png",
+    "shapes": [
+      {
+        "label": "Rectangle",
+        "center": [
+          161,
+          183
+        ],
+        "bbox": [
+          52,
+          98,
+          218,
+          170
+        ],
+        "size": 106
+      }
+    ]
+  },
+  {
+    "image": "009_rectangle.png",
+    "shapes": [
+      {
+        "label": "Rectangle",
+        "center": [
+          252,
+          199
+        ],
+        "bbox": [
+          165,
+          111,
+          174,
+          176
+        ],
+        "size": 88
+      }
+    ]
+  },
+  {
+    "image": "010_pentagon.png",
+    "shapes": [
+      {
+        "label": "Pentagon",
+        "center": [
+          169,
+          195
+        ],
+        "bbox": [
+          68,
+          98,
+          185,
+          193
+        ],
+        "size": 101
+      }
+    ]
+  },
+  {
+    "image": "011_pentagon.png",
+    "shapes": [
+      {
+        "label": "Pentagon",
+        "center": [
+          158,
+          208
+        ],
+        "bbox": [
+          71,
+          130,
+          178,
+          172
+        ],
+        "size": 93
+      }
+    ]
+  },
+  {
+    "image": "012_hexagon.png",
+    "shapes": [
+      {
+        "label": "Hexagon",
+        "center": [
+          231,
+          196
+        ],
+        "bbox": [
+          135,
+          96,
+          193,
+          201
+        ],
+        "size": 102
+      }
+    ]
+  },
+  {
+    "image": "013_hexagon.png",
+    "shapes": [
+      {
+        "label": "Hexagon",
+        "center": [
+          193,
+          178
+        ],
+        "bbox": [
+          102,
+          87,
+          183,
+          183
+        ],
+        "size": 94
+      }
+    ]
+  },
+  {
+    "image": "014_heptagon.png",
+    "shapes": [
+      {
+        "label": "Heptagon",
+        "center": [
+          215,
+          159
+        ],
+        "bbox": [
+          123,
+          59,
+          195,
+          200
+        ],
+        "size": 102
+      }
+    ]
+  },
+  {
+    "image": "015_heptagon.png",
+    "shapes": [
+      {
+        "label": "Heptagon",
+        "center": [
+          260,
+          194
+        ],
+        "bbox": [
+          178,
+          106,
+          173,
+          176
+        ],
+        "size": 90
+      }
+    ]
+  },
+  {
+    "image": "016_octagon.png",
+    "shapes": [
+      {
+        "label": "Octagon",
+        "center": [
+          199,
+          169
+        ],
+        "bbox": [
+          92,
+          62,
+          215,
+          215
+        ],
+        "size": 107
+      }
+    ]
+  },
+  {
+    "image": "017_octagon.png",
+    "shapes": [
+      {
+        "label": "Octagon",
+        "center": [
+          159,
+          178
+        ],
+        "bbox": [
+          64,
+          83,
+          191,
+          191
+        ],
+        "size": 103
+      }
+    ]
+  },
+  {
+    "image": "018_star.png",
+    "shapes": [
+      {
+        "label": "Star",
+        "center": [
+          205,
+          157
+        ],
+        "bbox": [
+          116,
+          68,
+          189,
+          189
+        ],
+        "size": 100
+      }
+    ]
+  },
+  {
+    "image": "019_star.png",
+    "shapes": [
+      {
+        "label": "Star",
+        "center": [
+          189,
+          163
+        ],
+        "bbox": [
+          105,
+          76,
+          180,
+          182
+        ],
+        "size": 96
+      }
+    ]
+  },
+  {
+    "image": "020_rhombus.png",
+    "shapes": [
+      {
+        "label": "Rhombus",
+        "center": [
+          262,
+          176
+        ],
+        "bbox": [
+          201,
+          87,
+          122,
+          178
+        ],
+        "size": 84
+      }
+    ]
+  },
+  {
+    "image": "021_rhombus.png",
+    "shapes": [
+      {
+        "label": "Rhombus",
+        "center": [
+          225,
+          192
+        ],
+        "bbox": [
+          165,
+          105,
+          120,
+          174
+        ],
+        "size": 82
+      }
+    ]
+  },
+  {
+    "image": "022_trapezoid.png",
+    "shapes": [
+      {
+        "label": "Trapezoid",
+        "center": [
+          242,
+          199
+        ],
+        "bbox": [
+          167,
+          143,
+          150,
+          112
+        ],
+        "size": 93
+      }
+    ]
+  },
+  {
+    "image": "023_trapezoid.png",
+    "shapes": [
+      {
+        "label": "Trapezoid",
+        "center": [
+          251,
+          173
+        ],
+        "bbox": [
+          166,
+          109,
+          170,
+          128
+        ],
+        "size": 106
+      }
+    ]
+  },
+  {
+    "image": "024_parallelogram.png",
+    "shapes": [
+      {
+        "label": "Parallelogram",
+        "center": [
+          178,
+          190
+        ],
+        "bbox": [
+          54,
+          135,
+          248,
+          110
+        ],
+        "size": 99
+      }
+    ]
+  },
+  {
+    "image": "025_parallelogram.png",
+    "shapes": [
+      {
+        "label": "Parallelogram",
+        "center": [
+          249,
+          161
+        ],
+        "bbox": [
+          119,
+          103,
+          261,
+          116
+        ],
+        "size": 104
+      }
+    ]
+  },
+  {
+    "image": "026_irregular_polygon.png",
+    "shapes": [
+      {
+        "label": "Irregular Polygon",
+        "center": [
+          244,
+          196
+        ],
+        "bbox": [
+          149,
+          128,
+          193,
+          139
+        ],
+        "size": 103
+      }
+    ]
+  },
+  {
+    "image": "027_irregular_polygon.png",
+    "shapes": [
+      {
+        "label": "Irregular Polygon",
+        "center": [
+          168,
+          203
+        ],
+        "bbox": [
+          102,
+          112,
+          135,
+          184
+        ],
+        "size": 95
+      }
+    ]
+  }
+]

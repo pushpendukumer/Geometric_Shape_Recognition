@@ -1,0 +1,293 @@
+/* =========================================================================
+   GSR - Geometric Shape Recognition
+   Premium dashboard styling: dark navy chrome, light content, clean cards.
+   ========================================================================= */
+
+:root {
+  --gsr-navy: #0d1b2e;
+  --gsr-navy-2: #14263f;
+  --gsr-accent: #3b6ea5;
+  --gsr-accent-2: #4f9dff;
+  --gsr-bg: #f4f7fb;
+  --gsr-surface: #ffffff;
+  --gsr-text: #1b2638;
+  --gsr-muted: #6b7a90;
+  --gsr-border: #e3e9f2;
+  --gsr-radius: 14px;
+  --gsr-shadow: 0 6px 24px rgba(20, 38, 63, 0.07);
+  --gsr-shadow-lg: 0 14px 40px rgba(20, 38, 63, 0.12);
+}
+
+* { scroll-behavior: smooth; }
+
+body {
+  background: var(--gsr-bg);
+  color: var(--gsr-text);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+code, .font-mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+/* ------------------------------------------------------------- navigation */
+.gsr-nav {
+  background: linear-gradient(100deg, var(--gsr-navy), var(--gsr-navy-2));
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.25);
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+}
+.gsr-nav .nav-link {
+  color: rgba(255, 255, 255, 0.72);
+  font-weight: 500;
+  border-radius: 9px;
+  padding: 0.4rem 0.85rem;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.gsr-nav .nav-link:hover { color: #fff; background: rgba(255, 255, 255, 0.09); }
+.gsr-nav .nav-link.active { color: #fff; background: rgba(79, 157, 255, 0.22); }
+.gsr-brand-icon { color: var(--gsr-accent-2); font-size: 1.5rem; }
+
+/* ------------------------------------------------------------------ hero */
+.gsr-hero {
+  position: relative;
+  background:
+    radial-gradient(1100px 420px at 12% -10%, rgba(79, 157, 255, 0.28), transparent 60%),
+    radial-gradient(900px 400px at 95% 0%, rgba(120, 90, 255, 0.22), transparent 55%),
+    linear-gradient(135deg, var(--gsr-navy), #0a1421 70%);
+  color: #fff;
+  overflow: hidden;
+}
+.gsr-hero::after {
+  content: "";
+  position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 22px 22px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+.gsr-hero .container { position: relative; z-index: 1; }
+.gsr-badge-accent {
+  background: rgba(79, 157, 255, 0.16);
+  color: #a9cdff;
+  border: 1px solid rgba(79, 157, 255, 0.4);
+  font-weight: 500;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+}
+
+/* ----------------------------------------------------------- stat cards */
+.gsr-stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.gsr-stat-card {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--gsr-radius);
+  padding: 1.4rem 1.1rem;
+  backdrop-filter: blur(6px);
+}
+.gsr-stat-value { font-size: 2.1rem; font-weight: 700; line-height: 1; color: #fff; }
+.gsr-stat-label { color: rgba(255, 255, 255, 0.65); font-size: 0.82rem; margin-top: 0.4rem; }
+
+/* --------------------------------------------------------------- cards */
+.gsr-card {
+  background: var(--gsr-surface);
+  border: 1px solid var(--gsr-border);
+  border-radius: var(--gsr-radius);
+  box-shadow: var(--gsr-shadow);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.gsr-card:hover { box-shadow: var(--gsr-shadow-lg); }
+.gsr-card-icon {
+  width: 46px; height: 46px; border-radius: 12px;
+  display: grid; place-items: center;
+  background: rgba(59, 110, 165, 0.1);
+  color: var(--gsr-accent);
+  font-size: 1.4rem;
+}
+
+/* --------------------------------------------------------------- buttons */
+.btn-accent {
+  background: linear-gradient(135deg, var(--gsr-accent), var(--gsr-accent-2));
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(59, 110, 165, 0.32);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+.btn-accent:hover { color: #fff; transform: translateY(-1px); filter: brightness(1.06); box-shadow: 0 10px 22px rgba(59, 110, 165, 0.42); }
+.btn-accent:disabled { opacity: 0.55; box-shadow: none; transform: none; }
+
+/* ----------------------------------------------------------- example grid */
+.gsr-sample-card {
+  display: block;
+  border-radius: var(--gsr-radius);
+  overflow: hidden;
+  border: 1px solid var(--gsr-border);
+  background: #fff;
+  box-shadow: var(--gsr-shadow);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.gsr-sample-card:hover { transform: translateY(-3px); box-shadow: var(--gsr-shadow-lg); }
+.gsr-sample-card img { width: 100%; height: 150px; object-fit: contain; background: #f8fafd; display: block; }
+.gsr-sample-caption {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.6rem 0.85rem; font-size: 0.85rem; font-weight: 600;
+  border-top: 1px solid var(--gsr-border);
+}
+.gsr-sample-caption i { color: var(--gsr-accent); }
+
+.gsr-category-badge {
+  background: #eef3fb; color: var(--gsr-navy-2);
+  border: 1px solid var(--gsr-border);
+  font-weight: 500; padding: 0.45rem 0.8rem; border-radius: 8px;
+}
+
+/* -------------------------------------------------------------- dropzone */
+.gsr-dropzone {
+  border: 2px dashed #b9c7db;
+  border-radius: var(--gsr-radius);
+  padding: 2.6rem 1rem;
+  text-align: center;
+  background: #fafcff;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.gsr-dropzone:hover, .gsr-dropzone:focus { border-color: var(--gsr-accent); background: #f1f6ff; outline: none; }
+.gsr-dropzone-active { border-color: var(--gsr-accent-2); background: #e9f2ff; transform: scale(1.005); }
+
+/* ------------------------------------------------------------- selection */
+.gsr-selection {
+  border: 1px solid var(--gsr-border);
+  border-radius: 12px;
+  padding: 0.75rem;
+  background: #f8fafd;
+}
+.gsr-selection-img { width: 72px; height: 72px; object-fit: contain; border-radius: 8px; background: #fff; border: 1px solid var(--gsr-border); }
+
+/* ---------------------------------------------------------- sample grid */
+.gsr-sample-grid .gsr-sample-thumb {
+  width: 100%;
+  border: 1px solid var(--gsr-border);
+  border-radius: 10px;
+  background: #fff;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.gsr-sample-thumb img { width: 100%; height: 92px; object-fit: contain; background: #f8fafd; display: block; }
+.gsr-sample-thumb span { display: block; font-size: 0.72rem; font-weight: 600; padding: 0.4rem; }
+.gsr-sample-thumb:hover { transform: translateY(-2px); border-color: var(--gsr-accent); box-shadow: var(--gsr-shadow); }
+
+/* -------------------------------------------------------------- camera */
+.gsr-camera video { object-fit: cover; }
+
+/* ------------------------------------------------------ step badge */
+.gsr-step {
+  display: inline-grid; place-items: center;
+  width: 26px; height: 26px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--gsr-accent), var(--gsr-accent-2));
+  color: #fff; font-size: 0.85rem; font-weight: 700; margin-right: 0.4rem;
+}
+
+/* ------------------------------------------------------------- loading */
+.gsr-loading {
+  display: flex; align-items: center;
+  padding: 1.5rem; border-radius: var(--gsr-radius);
+  background: #fff; border: 1px solid var(--gsr-border); box-shadow: var(--gsr-shadow);
+}
+
+/* ----------------------------------------------------- metric cards */
+.gsr-metric-card {
+  background: #fff; border: 1px solid var(--gsr-border);
+  border-radius: 12px; padding: 1rem 1.1rem; text-align: left;
+  box-shadow: var(--gsr-shadow);
+}
+.gsr-metric-value { font-size: 1.9rem; font-weight: 700; line-height: 1.1; color: var(--gsr-navy); }
+.gsr-metric-value small { font-size: 0.85rem; color: var(--gsr-muted); margin-left: 2px; }
+.gsr-metric-label { font-size: 0.8rem; color: var(--gsr-muted); margin-top: 0.25rem; }
+
+/* ------------------------------------------------------------- figures */
+.gsr-figure { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--gsr-border); background: #f8fafd; }
+.gsr-figure img { width: 100%; display: block; aspect-ratio: 4 / 3; object-fit: contain; }
+.gsr-figure-tag {
+  position: absolute; top: 10px; left: 10px;
+  background: rgba(13, 27, 46, 0.82); color: #fff;
+  padding: 0.2rem 0.6rem; border-radius: 7px; font-size: 0.72rem; font-weight: 600;
+}
+
+/* ------------------------------------------------- comparison slider */
+.gsr-compare {
+  position: relative; width: 100%; aspect-ratio: 4 / 3;
+  border-radius: 12px; overflow: hidden; border: 1px solid var(--gsr-border);
+  user-select: none; background: #f8fafd;
+}
+.gsr-compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.gsr-compare-overlay {
+  position: absolute; inset: 0; width: 50%; overflow: hidden; border-right: 3px solid var(--gsr-accent-2);
+}
+.gsr-compare-overlay img { width: 100%; }
+.gsr-compare-handle {
+  position: absolute; top: 0; bottom: 0; left: 50%; width: 34px; margin-left: -17px;
+  display: grid; place-items: center; cursor: ew-resize; color: #fff;
+}
+.gsr-compare-handle i {
+  background: var(--gsr-accent-2); width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center; box-shadow: 0 3px 10px rgba(0,0,0,0.35);
+}
+
+/* ------------------------------------------------------- category chart */
+.gsr-chart { display: flex; flex-direction: column; gap: 0.55rem; }
+.gsr-chart-row { display: grid; grid-template-columns: 130px 1fr 32px; align-items: center; gap: 0.6rem; }
+.gsr-chart-label { font-size: 0.82rem; font-weight: 600; }
+.gsr-chart-bar-wrap { background: #eef3fb; border-radius: 999px; height: 12px; overflow: hidden; }
+.gsr-chart-bar { display: block; height: 100%; border-radius: 999px; transition: width 0.4s ease; }
+.gsr-chart-count { font-size: 0.82rem; font-weight: 700; text-align: right; color: var(--gsr-navy); }
+
+/* ---------------------------------------------------------- DIP stages */
+.gsr-stage-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.9rem; }
+.gsr-stage-tab {
+  border: 1px solid var(--gsr-border); background: #fff; color: var(--gsr-text);
+  border-radius: 8px; padding: 0.35rem 0.75rem; font-size: 0.8rem; font-weight: 600;
+  cursor: pointer; transition: all 0.15s ease;
+}
+.gsr-stage-tab:hover { border-color: var(--gsr-accent); color: var(--gsr-accent); }
+.gsr-stage-tab.active { background: var(--gsr-navy); color: #fff; border-color: var(--gsr-navy); }
+.gsr-stage-view { border-radius: 12px; overflow: hidden; border: 1px solid var(--gsr-border); background: #f8fafd; }
+.gsr-stage-view img { width: 100%; max-height: 460px; object-fit: contain; display: block; }
+.gsr-stage-caption { padding: 0.6rem 0.8rem; font-size: 0.8rem; color: var(--gsr-muted); border-top: 1px solid var(--gsr-border); background: #fff; }
+
+/* ------------------------------------------------------------- tables */
+.gsr-table-wrap { max-height: 360px; overflow: auto; }
+.gsr-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 0.45rem; vertical-align: middle; }
+.table thead th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--gsr-muted); border-bottom: 2px solid var(--gsr-border); }
+.gsr-confusion td, .gsr-confusion th { font-size: 0.78rem; }
+.gsr-rot { writing-mode: vertical-rl; text-orientation: mixed; font-size: 0.68rem !important; }
+
+/* ------------------------------------------------------- settings panel */
+.gsr-sticky { position: sticky; top: 84px; }
+.gsr-settings-heading {
+  font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--gsr-muted); font-weight: 700; margin: 1.1rem 0 0.5rem;
+}
+.gsr-settings-heading:first-of-type { margin-top: 0; }
+.gsr-pills .nav-link { color: var(--gsr-muted); font-weight: 600; border-radius: 9px; }
+.gsr-pills .nav-link.active { background: var(--gsr-navy); color: #fff; }
+
+/* --------------------------------------------------------------- footer */
+.gsr-footer { background: linear-gradient(100deg, var(--gsr-navy), var(--gsr-navy-2)); }
+
+/* --------------------------------------------------------------- prose */
+.gsr-prose p, .gsr-prose li { line-height: 1.65; }
+
+/* ------------------------------------------------------------ responsive */
+@media (max-width: 991px) {
+  .gsr-sticky { position: static; }
+  .gsr-stat-value { font-size: 1.7rem; }
+}
+@media (max-width: 575px) {
+  .gsr-chart-row { grid-template-columns: 96px 1fr 26px; }
+  .gsr-figure img, .gsr-compare { aspect-ratio: 3 / 2; }
+}

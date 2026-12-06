@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero / dashboard -->
+<section class="gsr-hero">
+  <div class="container py-5">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7">
+        <span class="badge gsr-badge-accent mb-3"><i class="bi bi-cpu me-1"></i>Classical DIP · No Deep Learning</span>
+        <h1 class="display-5 fw-bold text-white mb-3">Geometric Shape Recognition</h1>
+        <p class="lead text-white-50 mb-4">
+          Upload, capture, or pick a sample image and let a classical Digital Image
+          Processing pipeline detect and classify geometric shapes using grayscale
+          conversion, Gaussian blur, thresholding, morphology, Canny edges, contour
+          extraction, polygon approximation, and a transparent rule-based classifier.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="{{ url_for('workspace') }}" class="btn btn-accent btn-lg">
+            <i class="bi bi-cloud-arrow-up me-2"></i>Upload Image
+          </a>
+          <a href="{{ url_for('workspace') }}#camera" class="btn btn-outline-light btn-lg">
+            <i class="bi bi-camera-video me-2"></i>Open Camera
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="gsr-stat-grid">
+          <div class="gsr-stat-card">
+            <div class="gsr-stat-value">{{ labels|length }}</div>
+            <div class="gsr-stat-label">Shape categories</div>
+          </div>
+          <div class="gsr-stat-card">
+            <div class="gsr-stat-value">{{ samples|length }}</div>
+            <div class="gsr-stat-label">Built-in samples</div>
+          </div>
+          <div class="gsr-stat-card">
+            <div class="gsr-stat-value">8</div>
+            <div class="gsr-stat-label">DIP pipeline stages</div>
+          </div>
+          <div class="gsr-stat-card">
+            <div class="gsr-stat-value">0</div>
+            <div class="gsr-stat-label">Pretrained models</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pipeline technique cards -->
+<section class="container py-5">
+  <h2 class="h4 fw-bold mb-4">Pipeline techniques</h2>
+  <div class="row g-3">
+    {% set techniques = [
+      ('bi-circle-half', 'Grayscale conversion', 'Colour channels are collapsed to a single luminance image.'),
+      ('bi-droplet-half', 'Gaussian blur', 'Smooths sensor noise before thresholding.'),
+      ('bi-contrast', 'Thresholding', 'Otsu, adaptive, or manual binarisation.'),
+      ('bi-grid-3x3-gap', 'Morphology', 'Opening removes specks, closing repairs gaps.'),
+      ('bi-bounding-box', 'Canny edges', 'Gradient-based edge detection with hysteresis.'),
+      ('bi-bezier', 'Contours', 'External boundaries extracted from the mask.'),
+      ('bi-pentagon', 'Polygon approximation', 'approxPolyDP simplifies contours into vertices.'),
+      ('bi-diagram-3', 'Rule-based classifier', 'Geometric features decide the shape class.'),
+    ] %}
+    {% for icon, title, desc in techniques %}
+    <div class="col-md-6 col-lg-3">
+      <div class="gsr-card h-100">
+        <div class="gsr-card-icon"><i class="bi {{ icon }}"></i></div>
+        <h3 class="h6 fw-semibold mt-3 mb-1">{{ title }}</h3>
+        <p class="text-muted small mb-0">{{ desc }}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Example images -->
+<section class="container pb-5">
+  <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <h2 class="h4 fw-bold mb-0">Example images</h2>
+    <a href="{{ url_for('workspace') }}" class="btn btn-sm btn-outline-secondary">Open workspace <i class="bi bi-arrow-right ms-1"></i></a>
+  </div>
+  <div class="row g-3">
+    {% for sample in samples %}
+    <div class="col-6 col-md-4 col-lg-3">
+      <a class="gsr-sample-card" href="{{ url_for('workspace') }}?sample={{ sample.name }}">
+        <img src="{{ sample.url }}" alt="{{ sample.description }}" loading="lazy" />
+        <div class="gsr-sample-caption">
+          <span>{{ sample.description }}</span>
+          <i class="bi bi-play-circle"></i>
+        </div>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Supported categories -->
+<section class="container pb-5">
+  <h2 class="h4 fw-bold mb-4">Supported shape categories</h2>
+  <div class="d-flex flex-wrap gap-2">
+    {% for label in labels %}
+    <span class="badge gsr-category-badge">{{ label }}</span>
+    {% endfor %}
+  </div>
+  <p class="text-muted small mt-3 mb-0">
+    Detection accuracy depends on image quality, contrast, lighting, occlusion and
+    background complexity. Natural photographs may not contain clean geometric
+    contours, in which case shapes are reported as Unknown or Irregular.
+  </p>
+</section>
+{% endblock %}

@@ -1,0 +1,342 @@
+{% extends "base.html" %}
+{% block title %}Workspace - GSR{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-4">
+    <div>
+      <h1 class="h3 fw-bold mb-1">Image Workspace</h1>
+      <p class="text-muted mb-0">Upload, capture, or choose a sample, then run detection.</p>
+    </div>
+    <a href="{{ url_for('index') }}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i>Back to dashboard</a>
+  </div>
+
+  <div class="row g-4">
+    <!-- ================= MAIN COLUMN ================= -->
+    <div class="col-lg-8">
+      <!-- Input card -->
+      <div class="card gsr-card mb-4">
+        <div class="card-body">
+          <h2 class="h5 fw-semibold mb-3"><span class="gsr-step">1</span> Choose an image</h2>
+
+          <ul class="nav nav-pills gsr-pills mb-3" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab-upload" type="button" role="tab"><i class="bi bi-cloud-arrow-up me-1"></i>Upload</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-camera" type="button" role="tab" id="cameraTabBtn"><i class="bi bi-camera-video me-1"></i>Camera</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-samples" type="button" role="tab"><i class="bi bi-images me-1"></i>Samples</button>
+            </li>
+          </ul>
+
+          <div class="tab-content">
+            <!-- Upload -->
+            <div class="tab-pane fade show active" id="tab-upload" role="tabpanel">
+              <div id="dropzone" class="gsr-dropzone" tabindex="0" role="button"
+                   aria-label="Drag and drop an image here or click to browse">
+                <i class="bi bi-cloud-arrow-up display-5 text-primary"></i>
+                <p class="mb-1 fw-semibold">Drag &amp; drop an image here</p>
+                <p class="text-muted small mb-2">or click to browse your files</p>
+                <p class="text-muted small mb-0">JPG, JPEG, PNG, BMP, WEBP · max {{ (config_max_mb if config_max_mb else 16) }} MB</p>
+              </div>
+              <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.bmp,.webp" class="d-none" />
+            </div>
+
+            <!-- Camera -->
+            <div class="tab-pane fade" id="tab-camera" role="tabpanel">
+              <div id="camera" class="gsr-camera">
+                <div class="ratio ratio-4x3 bg-dark rounded overflow-hidden">
+                  <video id="cameraVideo" autoplay playsinline muted></video>
+                </div>
+                <div id="cameraStatus" class="alert alert-secondary mt-3 mb-0 small" role="status">
+                  <i class="bi bi-info-circle me-1"></i>Click <strong>Start Camera</strong> and allow access when your browser asks.
+                </div>
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                  <button id="startCamBtn" class="btn btn-accent"><i class="bi bi-camera-video me-1"></i>Start Camera</button>
+                  <button id="captureBtn" class="btn btn-primary" disabled><i class="bi bi-camera me-1"></i>Capture Image</button>
+                  <button id="retakeBtn" class="btn btn-outline-secondary" disabled><i class="bi bi-arrow-counterclockwise me-1"></i>Retake</button>
+                  <button id="stopCamBtn" class="btn btn-outline-danger" disabled><i class="bi bi-stop-circle me-1"></i>Stop Camera</button>
+                </div>
+                <canvas id="captureCanvas" class="d-none"></canvas>
+              </div>
+            </div>
+
+            <!-- Samples -->
+            <div class="tab-pane fade" id="tab-samples" role="tabpanel">
+              <div class="row g-2 gsr-sample-grid">
+                {% for sample in samples %}
+                <div class="col-6 col-md-4">
+                  <button type="button" class="gsr-sample-thumb" data-sample="{{ sample.name }}">
+                    <img src="{{ sample.url }}" alt="{{ sample.description }}" loading="lazy" />
+                    <span>{{ sample.description }}</span>
+                  </button>
+                </div>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+
+          <!-- Selected image preview -->
+          <div id="selectionPanel" class="gsr-selection d-none mt-3">
+            <div class="d-flex align-items-center gap-3">
+              <img id="selectionPreview" class="gsr-selection-img" alt="Selected image preview" />
+              <div class="flex-grow-1">
+                <div class="fw-semibold" id="selectionName">image</div>
+                <div class="text-muted small" id="selectionMeta"></div>
+              </div>
+              <button id="clearSelection" class="btn btn-sm btn-outline-secondary" title="Remove selected image"><i class="bi bi-x-lg"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Run + alerts -->
+      <div class="d-flex align-items-center gap-3 mb-3 flex-wrap">
+        <button id="runBtn" class="btn btn-accent btn-lg" disabled>
+          <i class="bi bi-magic me-2"></i>Run Detection
+        </button>
+        <span class="text-muted small" id="runHint">Select an image to enable detection.</span>
+      </div>
+
+      <div id="alertBox" class="d-none"></div>
+
+      <!-- Loading -->
+      <div id="loading" class="gsr-loading d-none">
+        <div class="spinner-border text-primary" role="status"></div>
+        <span class="ms-3 fw-semibold">Processing image through the DIP pipeline…</span>
+      </div>
+
+      <!-- ================= RESULTS ================= -->
+      <div id="results" class="d-none">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <h2 class="h5 fw-semibold mb-0"><span class="gsr-step">2</span> Results Dashboard</h2>
+          <a href="{{ url_for('workspace') }}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-arrow-counterclockwise me-1"></i>Process another image</a>
+        </div>
+
+        <!-- Summary cards -->
+        <div class="row g-3 mb-3">
+          <div class="col-6 col-md-3"><div class="gsr-metric-card"><div class="gsr-metric-value" id="metricTotal">0</div><div class="gsr-metric-label">Shapes detected</div></div></div>
+          <div class="col-6 col-md-3"><div class="gsr-metric-card"><div class="gsr-metric-value" id="metricTime">0<small>ms</small></div><div class="gsr-metric-label">Processing time</div></div></div>
+          <div class="col-6 col-md-3"><div class="gsr-metric-card"><div class="gsr-metric-value" id="metricDims">-</div><div class="gsr-metric-label">Image dimensions</div></div></div>
+          <div class="col-6 col-md-3"><div class="gsr-metric-card"><div class="gsr-metric-value" id="metricConf">0<small>%</small></div><div class="gsr-metric-label">Mean confidence</div></div></div>
+        </div>
+
+        <!-- Images -->
+        <div class="card gsr-card mb-4">
+          <div class="card-body">
+            <h3 class="h6 fw-semibold mb-3">Original vs annotated</h3>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="gsr-figure"><img id="imgOriginal" alt="Original image" /><span class="gsr-figure-tag">Original</span></div>
+              </div>
+              <div class="col-md-6">
+                <div class="gsr-figure"><img id="imgAnnotated" alt="Annotated image" /><span class="gsr-figure-tag">Annotated</span></div>
+              </div>
+            </div>
+            <div class="mt-3">
+              <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#compareView">
+                <i class="bi bi-arrows-expand me-1"></i>Toggle comparison slider
+              </button>
+              <div class="collapse mt-3" id="compareView">
+                <div class="gsr-compare" id="compareSlider">
+                  <img id="compareAfter" alt="Annotated" />
+                  <div class="gsr-compare-overlay" id="compareOverlay"><img id="compareBefore" alt="Original" /></div>
+                  <div class="gsr-compare-handle" id="compareHandle"><i class="bi bi-arrow-left-right"></i></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category chart + table -->
+        <div class="row g-3 mb-4">
+          <div class="col-lg-5">
+            <div class="card gsr-card h-100"><div class="card-body">
+              <h3 class="h6 fw-semibold mb-3">Category distribution</h3>
+              <div id="categoryChart" class="gsr-chart"></div>
+            </div></div>
+          </div>
+          <div class="col-lg-7">
+            <div class="card gsr-card h-100"><div class="card-body">
+              <h3 class="h6 fw-semibold mb-3">Detections</h3>
+              <div class="table-responsive gsr-table-wrap">
+                <table class="table table-sm align-middle mb-0" id="detectionTable">
+                  <thead><tr><th>#</th><th>Shape</th><th>Conf.</th><th>Area</th><th>W×H</th><th>Verts</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div></div>
+          </div>
+        </div>
+
+        <!-- Downloads -->
+        <div class="card gsr-card mb-4"><div class="card-body">
+          <h3 class="h6 fw-semibold mb-3">Download &amp; export</h3>
+          <div class="d-flex flex-wrap gap-2">
+            <a id="dlAnnotated" class="btn btn-outline-primary" download><i class="bi bi-file-earmark-image me-1"></i>Annotated PNG</a>
+            <a id="dlMask" class="btn btn-outline-primary" download><i class="bi bi-file-earmark-binary me-1"></i>Binary mask</a>
+            <a id="dlOriginal" class="btn btn-outline-secondary" download><i class="bi bi-file-earmark-image me-1"></i>Original PNG</a>
+            <a id="dlCsv" class="btn btn-outline-success" download><i class="bi bi-filetype-csv me-1"></i>CSV</a>
+            <a id="dlJson" class="btn btn-outline-success" download><i class="bi bi-filetype-json me-1"></i>JSON</a>
+          </div>
+        </div></div>
+
+        <!-- DIP analysis panel -->
+        <div class="card gsr-card mb-4"><div class="card-body">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <h3 class="h6 fw-semibold mb-0">DIP Analysis Panel</h3>
+            <span class="text-muted small">Inspect each processing stage</span>
+          </div>
+          <div class="gsr-stage-tabs" id="stageTabs"></div>
+          <div class="gsr-stage-view"><img id="stageImage" alt="Selected DIP stage" /><div class="gsr-stage-caption" id="stageCaption"></div></div>
+        </div></div>
+
+        <!-- Metadata -->
+        <div class="card gsr-card"><div class="card-body">
+          <h3 class="h6 fw-semibold mb-3">Processing metadata</h3>
+          <div class="row small" id="metaGrid"></div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- ================= SETTINGS SIDEBAR ================= -->
+    <div class="col-lg-4">
+      <div class="card gsr-card gsr-sticky">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h5 fw-semibold mb-0"><i class="bi bi-sliders me-1"></i>Settings</h2>
+            <button id="resetSettings" class="btn btn-sm btn-outline-secondary">Reset</button>
+          </div>
+
+          <h3 class="gsr-settings-heading">Thresholding</h3>
+          <div class="mb-3">
+            <label class="form-label small" for="thresholdMethod">Method</label>
+            <select class="form-select form-select-sm" id="thresholdMethod">
+              <option value="otsu">Otsu (automatic)</option>
+              <option value="adaptive">Adaptive</option>
+              <option value="manual">Manual</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small d-flex justify-content-between" for="manualThreshold">Manual threshold <span class="text-muted" id="manualThresholdVal">127</span></label>
+            <input type="range" class="form-range" id="manualThreshold" min="0" max="255" value="127" />
+          </div>
+          <div class="form-check form-switch mb-1">
+            <input class="form-check-input" type="checkbox" id="autoInvert" checked />
+            <label class="form-check-label small" for="autoInvert">Auto-correct polarity</label>
+          </div>
+          <div class="form-check form-switch mb-3">
+            <input class="form-check-input" type="checkbox" id="thresholdInvert" />
+            <label class="form-check-label small" for="thresholdInvert">Force invert (light shapes on dark)</label>
+          </div>
+
+          <h3 class="gsr-settings-heading">Segmentation</h3>
+          <div class="mb-3">
+            <label class="form-label small" for="segmentationMode">Method</label>
+            <select class="form-select form-select-sm" id="segmentationMode">
+              <option value="grayscale">Grayscale (threshold)</option>
+              <option value="color">Colour (HSV saturation)</option>
+            </select>
+          </div>
+          <div id="colorControls" class="d-none">
+            <div class="mb-3">
+              <label class="form-label small d-flex justify-content-between" for="colorSatMin">Colour min saturation <span class="text-muted" id="colorSatMinVal">60</span></label>
+              <input type="range" class="form-range" id="colorSatMin" min="0" max="255" value="60" />
+            </div>
+            <div class="mb-3">
+              <label class="form-label small d-flex justify-content-between" for="colorValMin">Colour min value <span class="text-muted" id="colorValMinVal">40</span></label>
+              <input type="range" class="form-range" id="colorValMin" min="0" max="255" value="40" />
+            </div>
+          </div>
+          <p class="text-muted small mb-3">Colour mode isolates saturated pixels and ignores white/grey pages and text, but misses achromatic (white/black/grey) shapes.</p>
+
+          <h3 class="gsr-settings-heading">Blur &amp; edges</h3>
+          <div class="mb-3">
+            <label class="form-label small d-flex justify-content-between" for="blurKernel">Gaussian blur kernel <span class="text-muted" id="blurKernelVal">5</span></label>
+            <input type="range" class="form-range" id="blurKernel" min="1" max="21" step="2" value="5" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label small d-flex justify-content-between" for="cannyLow">Canny min <span class="text-muted" id="cannyLowVal">50</span></label>
+            <input type="range" class="form-range" id="cannyLow" min="0" max="255" value="50" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label small d-flex justify-content-between" for="cannyHigh">Canny max <span class="text-muted" id="cannyHighVal">150</span></label>
+            <input type="range" class="form-range" id="cannyHigh" min="1" max="400" value="150" />
+          </div>
+
+          <h3 class="gsr-settings-heading">Morphology</h3>
+          <div class="mb-3">
+            <label class="form-label small d-flex justify-content-between" for="morphKernel">Kernel size <span class="text-muted" id="morphKernelVal">3</span></label>
+            <input type="range" class="form-range" id="morphKernel" min="0" max="15" step="1" value="3" />
+          </div>
+          <div class="form-check form-switch mb-1">
+            <input class="form-check-input" type="checkbox" id="morphOpen" />
+            <label class="form-check-label small" for="morphOpen">Opening (remove specks)</label>
+          </div>
+          <div class="form-check form-switch mb-3">
+            <input class="form-check-input" type="checkbox" id="morphClose" checked />
+            <label class="form-check-label small" for="morphClose">Closing (repair gaps)</label>
+          </div>
+
+          <h3 class="gsr-settings-heading">Contours &amp; shapes</h3>
+          <div class="mb-3">
+            <label class="form-label small d-flex justify-content-between" for="minArea">Minimum contour area <span class="text-muted" id="minAreaVal">300</span></label>
+            <input type="range" class="form-range" id="minArea" min="20" max="5000" step="20" value="300" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label small d-flex justify-content-between" for="approxEpsilon">Polygon epsilon (% perimeter) <span class="text-muted" id="approxEpsilonVal">2.0</span></label>
+            <input type="range" class="form-range" id="approxEpsilon" min="0.5" max="6" step="0.1" value="2" />
+          </div>
+          <div class="form-check form-switch mb-1">
+            <input class="form-check-input" type="checkbox" id="separateTouching" />
+            <label class="form-check-label small" for="separateTouching">Separate touching shapes (watershed)</label>
+          </div>
+          <div class="form-check form-switch mb-3">
+            <input class="form-check-input" type="checkbox" id="useEdgeDetection" />
+            <label class="form-check-label small" for="useEdgeDetection">Build mask from Canny edges</label>
+          </div>
+
+          <h3 class="gsr-settings-heading">Classification tolerances</h3>
+          <div class="mb-3">
+            <label class="form-label small d-flex justify-content-between" for="circularityCircle">Circle circularity <span class="text-muted" id="circularityCircleVal">0.85</span></label>
+            <input type="range" class="form-range" id="circularityCircle" min="0.6" max="0.99" step="0.01" value="0.85" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label small d-flex justify-content-between" for="ellipseAxisRatio">Ellipse axis ratio <span class="text-muted" id="ellipseAxisRatioVal">1.20</span></label>
+            <input type="range" class="form-range" id="ellipseAxisRatio" min="1.02" max="2.0" step="0.01" value="1.20" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label small d-flex justify-content-between" for="squareAspectTol">Square aspect tolerance <span class="text-muted" id="squareAspectTolVal">0.18</span></label>
+            <input type="range" class="form-range" id="squareAspectTol" min="0.05" max="0.4" step="0.01" value="0.18" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label small d-flex justify-content-between" for="starSolidityMax">Star max solidity <span class="text-muted" id="starSolidityMaxVal">0.80</span></label>
+            <input type="range" class="form-range" id="starSolidityMax" min="0.5" max="0.95" step="0.01" value="0.80" />
+          </div>
+          <div class="mb-1">
+            <label class="form-label small d-flex justify-content-between" for="minConfidence">Minimum confidence <span class="text-muted" id="minConfidenceVal">0.45</span></label>
+            <input type="range" class="form-range" id="minConfidence" min="0" max="0.9" step="0.05" value="0.45" />
+          </div>
+          <p class="text-muted small mb-0 mt-2">Tolerances trade precision for recall. Lowering them classifies more shapes but may mislabel irregular outlines.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  window.GSR = {
+    samples: {{ samples|tojson }},
+    defaults: {{ defaults|tojson }},
+    tolerances: {{ tolerances|tojson }},
+    maxUploadMb: 16,
+    initialSample: new URLSearchParams(window.location.search).get('sample')
+  };
+</script>
+<script src="{{ url_for('static', filename='js/camera.js') }}"></script>
+<script src="{{ url_for('static', filename='js/workspace.js') }}"></script>
+{% endblock %}

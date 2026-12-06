@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Methodology - GSR{% endblock %}
+
+{% block content %}
+<div class="container py-4 gsr-prose">
+  <h1 class="h3 fw-bold mb-1">Technical Methodology</h1>
+  <p class="text-muted">How the Geometric Shape Recognition System works, step by step.</p>
+
+  <div class="row g-4 mt-2">
+    <div class="col-lg-8">
+      <div class="card gsr-card mb-4"><div class="card-body">
+        <h2 class="h5 fw-semibold">Objective</h2>
+        <p>Detect and classify geometric shapes in arbitrary images using only classical
+        Digital Image Processing and computer vision algorithms - no pretrained deep
+        learning models, no external AI services. Every decision is transparent and
+        reproducible.</p>
+      </div></div>
+
+      <div class="card gsr-card mb-4"><div class="card-body">
+        <h2 class="h5 fw-semibold">Processing pipeline</h2>
+        <ol>
+          <li><strong>Load &amp; validate</strong> - the image is decoded and checked; invalid files are rejected before processing.</li>
+          <li><strong>Resize</strong> - the longest side is capped at 1600&nbsp;px, preserving aspect ratio.</li>
+          <li><strong>Grayscale</strong> - BGR is converted to a single luminance channel.</li>
+          <li><strong>Gaussian blur</strong> - removes sensor noise and fine texture.</li>
+          <li><strong>Threshold</strong> - Otsu (automatic), adaptive (uneven lighting), or manual binarisation. Polarity is auto-corrected so shapes become the white foreground.</li>
+          <li><strong>Morphology</strong> - opening removes specks, closing repairs small gaps.</li>
+          <li><strong>Canny</strong> - gradient edge detection with adjustable hysteresis thresholds.</li>
+          <li><strong>Contours</strong> - external contours are extracted from the mask (holes are ignored).</li>
+          <li><strong>approxPolyDP</strong> - contours are simplified into vertices for every candidate n-gon.</li>
+          <li><strong>Descriptors</strong> - area, perimeter, circularity, aspect ratio, extent, solidity, convexity, vertices, convexity defects and ellipse axis ratio.</li>
+          <li><strong>Classify</strong> - a rule-based classifier using all descriptors.</li>
+          <li><strong>De-duplicate</strong> - overlapping / nested contours are merged or dropped.</li>
+          <li><strong>Annotate</strong> - contours, boxes, ids and labels are drawn with collision-avoiding placement.</li>
+        </ol>
+      </div></div>
+
+      <div class="card gsr-card mb-4"><div class="card-body">
+        <h2 class="h5 fw-semibold">Classification rules</h2>
+        <p class="mb-2">Classification is intentionally explicit so you can explain each decision:</p>
+        <ul>
+          <li><strong>Star</strong> - detected from deep <em>convexity defects</em> and low solidity, not vertex count alone.</li>
+          <li><strong>Circle vs Ellipse</strong> - a least-squares circle model and an ellipse model compete against the best polygon; the ellipse axis ratio decides between them.</li>
+          <li><strong>Triangle / Pentagon / Hexagon / Heptagon / Octagon</strong> - the best-fitting regular n-gon is chosen, preferring simpler polygons.</li>
+          <li><strong>Square vs Rectangle</strong> - driven by side equality and right angles, using the rotation-invariant min-area rectangle (so rotated squares still work).</li>
+          <li><strong>Rhombus / Parallelogram / Trapezoid</strong> - decided by which pairs of opposite sides are parallel and equal.</li>
+          <li><strong>Irregular / Unknown</strong> - used when nothing fits confidently, instead of guessing.</li>
+        </ul>
+        <p class="mb-0 small text-muted">All tolerances are configurable in the workspace sidebar and can be tuned for precision or recall.</p>
+      </div></div>
+
+      <div class="card gsr-card mb-4"><div class="card-body">
+        <h2 class="h5 fw-semibold">Touching &amp; overlapping shapes</h2>
+        <p class="mb-0">An optional watershed step (distance-transform seeds + marker growing) can split lightly
+        touching shapes. Heavy overlaps may survive as a single blob - a fundamental limitation of
+        classical segmentation without training data.</p>
+      </div></div>
+
+      <div class="card gsr-card"><div class="card-body">
+        <h2 class="h5 fw-semibold">Evaluation</h2>
+        <p class="mb-0">The pipeline is scored against a small dataset with <em>verified</em> ground-truth labels.
+        Predictions are matched to ground truth by nearest centroid, then per-class precision, recall
+        and F1, a confusion matrix, detection-level precision/recall, and processing times are computed.
+        Numbers are never invented - classes without examples report undefined metrics.</p>
+      </div></div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card gsr-card mb-4"><div class="card-body">
+        <h2 class="h6 fw-semibold">Technology stack</h2>
+        <ul class="list-unstyled small mb-0">
+          <li><i class="bi bi-check2 text-success me-1"></i>Python + Flask backend</li>
+          <li><i class="bi bi-check2 text-success me-1"></i>OpenCV + NumPy processing</li>
+          <li><i class="bi bi-check2 text-success me-1"></i>Matplotlib evaluation plots</li>
+          <li><i class="bi bi-check2 text-success me-1"></i>Bootstrap 5 frontend</li>
+          <li><i class="bi bi-check2 text-success me-1"></i>Pytest test suite</li>
+        </ul>
+      </div></div>
+
+      <div class="card gsr-card mb-4"><div class="card-body">
+        <h2 class="h6 fw-semibold">Supported categories</h2>
+        <div class="d-flex flex-wrap gap-1">
+          {% for label in labels %}<span class="badge gsr-category-badge">{{ label }}</span>{% endfor %}
+        </div>
+      </div></div>
+
+      <div class="card gsr-card"><div class="card-body">
+        <h2 class="h6 fw-semibold">Known limitations</h2>
+        <ul class="small mb-0">
+          <li>Natural photos rarely contain clean geometric contours.</li>
+          <li>Rotated squares are geometrically squares (orientation is not shape).</li>
+          <li>Very low contrast or heavy noise reduces accuracy.</li>
+          <li>4-point stars can resemble a cross; both are concave.</li>
+          <li>Heavily overlapping shapes may stay merged.</li>
+        </ul>
+      </div></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
